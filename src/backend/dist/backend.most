@@ -1,0 +1,99 @@
+// Version: 1.0.0
+type Category__634853300 = {#FullStack; #UIUx};
+type ClientCase__1013354169 =
+  {
+    category : Category__634853300;
+    id : Nat;
+    imageUrl : Text;
+    liveLink : Text;
+    projectTitle : Text
+  };
+type ClientCase__310322310 = ClientCase__1013354169;
+type Lead__531162083 =
+  {
+    budget : Text;
+    email : Text;
+    id : Nat;
+    name : Text;
+    projectType : Text;
+    submittedAt : Timestamp__301639476
+  };
+type Lead__902900922 = Lead__531162083;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ServiceCategory__640576661 =
+  {
+    #Ads;
+    #Albums;
+    #Animations;
+    #DataEntry;
+    #ImageEditing;
+    #SocialMediaPost;
+    #Thumbnails;
+    #VideoEditing
+  };
+type ServiceTemplate__584397104 =
+  {
+    description : Text;
+    id : Nat;
+    imageUrl : Text;
+    serviceCategory : ServiceCategory__640576661;
+    tags : [Text];
+    title : Text
+  };
+type ServiceTemplate__627700874 = ServiceTemplate__584397104;
+type Service__418972226 = Service__980514341;
+type Service__980514341 =
+  {
+    category : ServiceCategory__640576661;
+    description : Text;
+    icon : Text;
+    id : Nat;
+    name : Text;
+    templates : [Nat]
+  };
+type Testimonial__12592498 = Testimonial__391666464;
+type Testimonial__391666464 =
+  {clientName : Text; company : Text; id : Nat; rating : Nat; text : Text};
+type Timestamp__301639476 = Int;
+actor {
+  stable var cases :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ClientCase__310322310]];
+      var elementIndex : Nat__490723111
+    };
+  stable var initCaseId : Nat;
+  stable var initServiceId : Nat;
+  stable var initTemplateId : Nat;
+  stable var initTestimonialId : Nat;
+  stable var leads :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Lead__902900922]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextCaseId : Nat;
+  stable var nextLeadId : Nat;
+  stable var nextServiceId : Nat;
+  stable var nextTemplateId : Nat;
+  stable var nextTestimonialId : Nat;
+  stable var serviceItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Service__418972226]];
+      var elementIndex : Nat__490723111
+    };
+  stable var templateItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ServiceTemplate__627700874]];
+      var elementIndex : Nat__490723111
+    };
+  stable var testimonials :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Testimonial__12592498]];
+      var elementIndex : Nat__490723111
+    }
+};

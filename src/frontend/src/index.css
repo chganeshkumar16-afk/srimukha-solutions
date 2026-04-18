@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "DM Sans";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.5rem;
+
+    /* Deep Navy base — light mode (unused, app is always dark) */
+    --background: 0.98 0 0;
+    --foreground: 0.12 0 270;
+    --card: 0.96 0 0;
+    --card-foreground: 0.12 0 270;
+    --popover: 0.96 0 0;
+    --popover-foreground: 0.12 0 270;
+    --primary: 0.2 0 270;
+    --primary-foreground: 0.96 0 0;
+    --secondary: 0.35 0 270;
+    --secondary-foreground: 0.96 0 0;
+    --muted: 0.92 0 0;
+    --muted-foreground: 0.55 0 270;
+    --accent: 0.65 0.16 210;
+    --accent-foreground: 0.08 0.02 240;
+    --destructive: 0.6 0.2 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.88 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.65 0.16 210;
+    --chart-1: 0.65 0.16 210;
+    --chart-2: 0.55 0.18 280;
+    --chart-3: 0.5 0.15 150;
+    --chart-4: 0.65 0.22 40;
+    --chart-5: 0.7 0.2 120;
+    --sidebar: 0.96 0 0;
+    --sidebar-foreground: 0.12 0 270;
+    --sidebar-primary: 0.2 0 270;
+    --sidebar-primary-foreground: 0.96 0 0;
+    --sidebar-accent: 0.65 0.16 210;
+    --sidebar-accent-foreground: 0.08 0.02 240;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.65 0.16 210;
+  }
+
+  .dark {
+    /* Deep Navy: #1B263B → oklch(~0.27 0.04 250) */
+    --background: 0.2 0.04 250;
+    /* Foreground: near-white */
+    --foreground: 0.94 0.01 240;
+    /* Card: slightly lighter navy */
+    --card: 0.24 0.04 250;
+    --card-foreground: 0.94 0.01 240;
+    /* Popover */
+    --popover: 0.22 0.04 250;
+    --popover-foreground: 0.94 0.01 240;
+    /* Primary: Slate Grey #415A77 → oklch(~0.42 0.06 250) */
+    --primary: 0.42 0.06 250;
+    --primary-foreground: 0.94 0.01 240;
+    /* Secondary: slightly lighter slate */
+    --secondary: 0.32 0.05 250;
+    --secondary-foreground: 0.82 0.02 240;
+    /* Muted: dark navy overlay */
+    --muted: 0.28 0.04 250;
+    --muted-foreground: 0.65 0.03 240;
+    /* Accent: Electric Cyan #00B4D8 → oklch(~0.7 0.15 210) */
+    --accent: 0.7 0.15 210;
+    --accent-foreground: 0.12 0.04 240;
+    /* Destructive */
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.94 0.01 240;
+    /* Border: subtle on dark */
+    --border: 0.32 0.04 250;
+    --input: 0.3 0.04 250;
+    --ring: 0.7 0.15 210;
+    /* Charts */
+    --chart-1: 0.7 0.15 210;
+    --chart-2: 0.6 0.2 280;
+    --chart-3: 0.55 0.18 150;
+    --chart-4: 0.7 0.25 40;
+    --chart-5: 0.75 0.22 120;
+    /* Sidebar */
+    --sidebar: 0.22 0.04 250;
+    --sidebar-foreground: 0.94 0.01 240;
+    --sidebar-primary: 0.42 0.06 250;
+    --sidebar-primary-foreground: 0.94 0.01 240;
+    --sidebar-accent: 0.7 0.15 210;
+    --sidebar-accent-foreground: 0.12 0.04 240;
+    --sidebar-border: 0.32 0.04 250;
+    --sidebar-ring: 0.7 0.15 210;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Glassmorphism — tuned for Deep Navy base */
+  .glass {
+    background: oklch(var(--card) / 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid oklch(var(--foreground) / 0.08);
+  }
+
+  .glass-muted {
+    background: oklch(var(--card) / 0.4);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid oklch(var(--foreground) / 0.05);
+  }
+
+  .glass-accent {
+    background: oklch(var(--accent) / 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(var(--accent) / 0.25);
+  }
+
+  .fade-in {
+    animation: fade-in 0.6s ease-out both;
+  }
+
+  .slide-up {
+    animation: slide-up 0.6s ease-out both;
+  }
+
+  .slide-up-delay-1 {
+    animation: slide-up 0.6s ease-out 0.1s both;
+  }
+
+  .slide-up-delay-2 {
+    animation: slide-up 0.6s ease-out 0.2s both;
+  }
+
+  .slide-up-delay-3 {
+    animation: slide-up 0.6s ease-out 0.3s both;
+  }
+
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px oklch(var(--accent) / 0.4);
+  }
+
+  .text-glow-sm {
+    text-shadow: 0 0 20px oklch(var(--accent) / 0.3);
+  }
+
+  /* Cyan gradient text */
+  .text-gradient-cyan {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--accent)) 0%,
+      oklch(0.82 0.1 200) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Accent glow border */
+  .border-glow {
+    box-shadow: 0 0 0 1px oklch(var(--accent) / 0.4), 0 0 20px
+      oklch(var(--accent) / 0.15);
+  }
+
+  /* Subtle section divider */
+  .section-divider {
+    border-top: 1px solid oklch(var(--foreground) / 0.06);
+  }
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

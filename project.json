@@ -1,0 +1,28 @@
+{
+  "overview": "Srimukha Solutions is a full-stack web design agency platform on the Internet Computer, showcasing services including ads, video editing, animations, thumbnails, albums, social media posting, image editing, and data entry — each with sample templates and a lead capture inquiry flow. Features a dynamic portfolio, testimonials carousel, and an integrated admin panel.",
+  "features": [
+    "8 service categories with 3 sample template cards each",
+    "New /services page accessible from main navigation",
+    "Services preview section on homepage",
+    "Template cards open pre-filled inquiry modal for lead capture",
+    "Dynamic portfolio grid with category filtering",
+    "Client testimonials carousel",
+    "Multi-step inquiry/lead capture flow",
+    "Admin panel for portfolio, testimonials, and leads management",
+    "Glassmorphism sticky header with responsive nav",
+    "Deep Navy + Electric Cyan brand with smooth animations"
+  ],
+  "category": "agency-portfolio",
+  "tags": [
+    "agency",
+    "portfolio",
+    "services",
+    "web-design",
+    "lead-generation",
+    "internet-computer",
+    "motoko",
+    "react",
+    "tailwind"
+  ],
+  "last_updated": "2026-04-18T15:31:40.001Z"
+}

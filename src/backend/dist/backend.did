@@ -1,0 +1,96 @@
+type Timestamp = int;
+type Testimonial = 
+ record {
+   clientName: text;
+   company: text;
+   id: nat;
+   rating: nat;
+   "text": text;
+ };
+type ServiceTemplate = 
+ record {
+   description: text;
+   id: nat;
+   imageUrl: text;
+   serviceCategory: ServiceCategory;
+   tags: vec text;
+   title: text;
+ };
+type ServiceCategory = 
+ variant {
+   Ads;
+   Albums;
+   Animations;
+   DataEntry;
+   ImageEditing;
+   SocialMediaPost;
+   Thumbnails;
+   VideoEditing;
+ };
+type Service = 
+ record {
+   category: ServiceCategory;
+   description: text;
+   icon: text;
+   id: nat;
+   name: text;
+   templates: vec nat;
+ };
+type Lead = 
+ record {
+   budget: text;
+   email: text;
+   id: nat;
+   name: text;
+   projectType: text;
+   submittedAt: Timestamp;
+ };
+type ClientCase = 
+ record {
+   category: Category;
+   id: nat;
+   imageUrl: text;
+   liveLink: text;
+   projectTitle: text;
+ };
+type Category = 
+ variant {
+   FullStack;
+   UIUx;
+ };
+service : {
+  addPortfolioItem: (projectTitle: text, imageUrl: text, category: Category,
+   liveLink: text) -> (ClientCase);
+  addService: (category: ServiceCategory, name: text, icon: text,
+   description: text, templates: vec nat) -> (Service);
+  addTemplate: (serviceCategory: ServiceCategory, title: text, description:
+   text, imageUrl: text, tags: vec text) -> (ServiceTemplate);
+  addTestimonial: (clientName: text, company: text, "text": text, rating:
+   nat) -> (Testimonial);
+  deleteLead: (id: nat) -> (bool);
+  deletePortfolioItem: (id: nat) -> (bool);
+  deleteService: (id: nat) -> (bool);
+  deleteTemplate: (id: nat) -> (bool);
+  deleteTestimonial: (id: nat) -> (bool);
+  getPortfolioItem: (id: nat) -> (opt ClientCase) query;
+  getService: (id: nat) -> (opt Service) query;
+  getTemplate: (id: nat) -> (opt ServiceTemplate) query;
+  getTestimonial: (id: nat) -> (opt Testimonial) query;
+  listLeads: () -> (vec Lead) query;
+  listPortfolioItems: () -> (vec ClientCase) query;
+  listServices: () -> (vec Service) query;
+  listTemplates: () -> (vec ServiceTemplate) query;
+  listTemplatesByCategory: (category: ServiceCategory) ->
+   (vec ServiceTemplate) query;
+  listTestimonials: () -> (vec Testimonial) query;
+  submitLead: (name: text, email: text, projectType: text, budget: text) ->
+   (Lead);
+  updatePortfolioItem: (id: nat, projectTitle: text, imageUrl: text,
+   category: Category, liveLink: text) -> (bool);
+  updateService: (id: nat, category: ServiceCategory, name: text, icon: 
+   text, description: text, templates: vec nat) -> (bool);
+  updateTemplate: (id: nat, serviceCategory: ServiceCategory, title: 
+   text, description: text, imageUrl: text, tags: vec text) -> (bool);
+  updateTestimonial: (id: nat, clientName: text, company: text, "text": 
+   text, rating: nat) -> (bool);
+}
